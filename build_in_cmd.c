@@ -133,18 +133,11 @@ int	check_echo_n_in_args(char *str)
 	return (1);
 }
 
-void	print_args_from_index(t_command *cmd, int start_i)
+void	print_args_from_index(t_command *cmd, int i)
 {
-	int	i;
-
-	i = start_i;
-	while (cmd->args[i])
-	{
-		ft_putstr_fd(cmd->args[i], 1);
-		if (i < cmd->argc - 1)
-			ft_putstr_fd(" ", 1);
-		i++;
-	}
+	ft_putstr_fd(cmd->args[i], 1);
+	if (i < cmd->argc - 1)
+		ft_putstr_fd(" ", 1);
 }
 
 int	builtin_echo(t_command *cmd)
